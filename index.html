@@ -1,0 +1,1626 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Rincón Tecnológico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090909;
+    --card: #141414;
+    --card-2: rgba(18,18,18,0.96);
+    --text: #b8b8b8;
+    --text-strong: #f3f3f3;
+    --muted: #8c8c8c;
+    --line: #2a2a2a;
+    --shadow: rgba(0,0,0,0.65);
+    --accent: #f1f1f1;
+    --accent-2: #ffffff;
+    --gold: #d9b36c;
+    --green: #8fcf9f;
+    --red: #e38f8f;
+    --blue: #91b8e8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    padding: 74px 25px 135px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(217,179,108,0.14), transparent 28%),
+        radial-gradient(circle at 100% 18%, rgba(145,184,232,0.08), transparent 22%),
+        linear-gradient(180deg, #070707 0%, #101010 45%, #080808 100%);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+    text-align: center;
+    line-height: 1.6;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent 78%);
+}
+
+h1, h2, h3, h4, p, .section-title, .footer, .legal-title {
+    text-shadow:
+        0 0 6px rgba(255,255,255,0.16),
+        0 0 16px rgba(255,255,255,0.08);
+}
+
+h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 7vw, 70px);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--text-strong);
+}
+
+h2 {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 10px 0 22px;
+    color: var(--text);
+}
+
+.container {
+    max-width: 990px;
+    margin: 0 auto;
+}
+
+.hero { margin-bottom: 10px; }
+
+.hero p {
+    max-width: 760px;
+    margin: 0 auto 18px;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.hero-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.hero-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.section-title {
+    margin-top: 60px;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-strong);
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 78px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 10px auto 0;
+}
+
+.menu-section {
+    margin-top: 34px;
+    text-align: left;
+}
+
+.menu-section summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    cursor: pointer;
+    background:
+        linear-gradient(135deg, rgba(217,179,108,0.13), rgba(145,184,232,0.07)),
+        rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+}
+
+.menu-section summary::-webkit-details-marker { display: none; }
+
+.menu-section summary .section-title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.menu-section summary .section-title::after { display: none; }
+
+.section-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.section-chevron {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: var(--text-strong);
+    transition: 0.2s ease;
+}
+
+.menu-section[open] .section-chevron { transform: rotate(180deg); }
+
+.menu-section .menu-card { margin-top: 14px; }
+
+.legend {
+    margin: 18px auto 0;
+    max-width: 900px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.legend .allergen {
+    width: auto;
+    min-width: 38px;
+    padding: 7px 10px;
+    border-radius: 999px;
+}
+
+.menu-card {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.018)), var(--card);
+    border-radius: 18px;
+    text-align: left;
+    box-shadow: 0 0 12px rgba(255,255,255,0.055), 0 20px 45px var(--shadow);
+    border: 1px solid rgba(255,255,255,0.055);
+}
+
+.menu-card li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.menu-card li:last-child { border-bottom: none; }
+
+.dish-area { min-width: 0; }
+
+.dish-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--text-strong);
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.dish-desc {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+    max-width: 650px;
+}
+
+.allergens {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.allergen {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.06);
+    color: var(--text-strong);
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.025);
+}
+
+.allergen.gluten { background: rgba(217,179,108,0.18); }
+.allergen.lacteos { background: rgba(145,184,232,0.18); }
+.allergen.huevo { background: rgba(255,229,143,0.18); }
+.allergen.pescado { background: rgba(112,178,216,0.18); }
+.allergen.marisco { background: rgba(227,143,143,0.18); }
+.allergen.frutos { background: rgba(186,143,94,0.20); }
+.allergen.sesamo { background: rgba(143,207,159,0.16); }
+.allergen.vegetal { background: rgba(143,207,159,0.20); }
+
+.controls {
+    display: grid;
+    grid-template-columns: 38px 104px 38px;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn,
+.controls button,
+.square-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 800;
+    background: var(--accent);
+    color: #000;
+    transition: 0.2s ease;
+    box-shadow: 0 0 12px rgba(255,255,255,0.14), 0 8px 18px rgba(0,0,0,0.42);
+}
+
+.controls button { border-radius: 50%; }
+
+.icon-btn:hover,
+.controls button:hover,
+.square-btn:hover {
+    transform: translateY(-2px);
+    background: var(--accent-2);
+}
+
+.price {
+    min-width: 96px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.045);
+}
+
+#carrito {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 320px;
+    max-height: 78vh;
+    overflow: hidden;
+    background: var(--card-2);
+    border-radius: 18px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.08), 0 20px 45px var(--shadow);
+    backdrop-filter: blur(10px);
+    text-align: left;
+    z-index: 999;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.cart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-strong);
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+}
+
+.cart-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+}
+
+.cart-count {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold);
+    color: #111;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cart-body {
+    display: block;
+    padding: 16px;
+    max-height: calc(78vh - 72px);
+    overflow-y: auto;
+}
+
+#carrito.collapsed .cart-body { display: none; }
+#carrito.collapsed { width: 232px; }
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.item-empty {
+    font-size: 13px;
+    color: #8d8d8d;
+    margin: 8px 0 0;
+}
+
+.carrito-total {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--text-strong);
+}
+
+.carrito-actions {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.carrito-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.clear-btn { background: #242424; color: #ddd; }
+.checkout-btn { background: #f1f1f1; color: #000; }
+
+.theme-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.theme-toggle {
+    width: auto;
+    min-width: 110px;
+    padding: 12px 18px;
+    border: 2px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    cursor: pointer;
+    background: rgba(20,20,20,0.88);
+    color: var(--text-strong);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    backdrop-filter: blur(8px);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold);
+    background: rgba(28,28,28,0.95);
+}
+
+.theme-menu {
+    display: none;
+    margin-top: 8px;
+    min-width: 170px;
+    background: rgba(20,20,20,0.98);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+}
+
+.theme-switcher.open .theme-menu {
+    display: flex;
+    flex-direction: column;
+}
+
+.theme-menu button {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-strong);
+    text-align: left;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.theme-menu button:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.toast-container {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast-message {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-strong);
+}
+
+#cookie {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(17,17,17,0.98);
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.65), 0 0 15px rgba(255,255,255,0.05);
+    z-index: 100000;
+    backdrop-filter: blur(10px);
+}
+
+#cookie p {
+    margin: 0;
+    font-size: 13px;
+    text-align: left;
+    max-width: 72%;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+.cookie-link {
+    color: white;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.cookie-buttons button {
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.accept-btn { background: #e8e8e8; color: black; }
+.reject-btn { background: #1e1e1e; color: #b5b5b5; border: 1px solid #444; }
+
+.legal-fab {
+    position: fixed;
+    bottom: 22px;
+    left: 20px;
+    z-index: 100002;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 15px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    cursor: pointer;
+    background: rgba(20,20,20,0.95);
+    color: var(--text-strong);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    font-weight: 700;
+    transition: bottom 0.35s ease, transform 0.35s ease;
+}
+
+.legal-fab .legal-symbol {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.08);
+}
+
+#legal-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(92vw, 620px);
+    max-height: 86vh;
+    overflow-y: auto;
+    background: rgba(21,21,21,0.99);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    z-index: 100003;
+    border: 1px solid rgba(255,255,255,0.06);
+    text-align: left;
+}
+
+#legal-panel h3 {
+    margin-top: 0;
+    color: var(--text-strong);
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+}
+
+#legal-panel p,
+#legal-panel li {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.legal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.legal-point {
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.07);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.legal-point strong {
+    display: block;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+}
+
+.legal-dropdown {
+    margin-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 14px;
+}
+
+.legal-dropdown button {
+    width: 100%;
+    background: #1b1b1b;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.legal-dropdown-content {
+    display: none;
+    margin-top: 14px;
+    line-height: 1.7;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.legal-close {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #f1f1f1;
+    color: #000;
+    font-weight: 700;
+}
+
+.footer {
+    margin-top: 70px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.035);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 2;
+}
+
+.footer-icons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.footer-icons span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* BLOQUEO COOKIES REAL */
+body.cookie-blocked * {
+    pointer-events: none;
+}
+
+body.cookie-blocked #cookie,
+body.cookie-blocked #cookie *,
+body.cookie-blocked #legal-panel,
+body.cookie-blocked #legal-panel *,
+body.cookie-blocked .legal-fab,
+body.cookie-blocked .legal-fab * {
+    pointer-events: auto;
+}
+
+body.cookie-blocked .container,
+body.cookie-blocked #carrito {
+    opacity: 0.35;
+    filter: blur(1px);
+}
+
+body.cookie-pending .legal-fab {
+    bottom: 95px;
+    transform: translateY(-4px);
+}
+
+body.light-mode {
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --card-2: rgba(255,255,255,0.96);
+    --text: #4d4d4d;
+    --text-strong: #151515;
+    --muted: #686868;
+    --line: #d9d9d9;
+    --shadow: rgba(0,0,0,0.12);
+    --accent: #111111;
+    --accent-2: #000000;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(217,179,108,0.13), transparent 30%),
+        linear-gradient(180deg, #fafafa 0%, #f4f4f4 45%, #ededed 100%);
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode p,
+body.light-mode .section-title,
+body.light-mode .footer,
+body.light-mode .legal-title {
+    text-shadow: none;
+}
+
+body.light-mode #cookie,
+body.light-mode .theme-menu,
+body.light-mode #legal-panel {
+    background: rgba(255,255,255,0.98);
+}
+
+body.light-mode .theme-toggle,
+body.light-mode .legal-fab {
+    background: rgba(255,255,255,0.96);
+    color: #111;
+}
+
+body.light-mode .cookie-link { color: #111; }
+
+body.light-mode .clear-btn,
+body.light-mode .reject-btn {
+    background: #ddd;
+    color: #111;
+}
+
+body.light-mode .checkout-btn,
+body.light-mode .accept-btn,
+body.light-mode .legal-close,
+body.light-mode .legal-dropdown button {
+    background: #111;
+    color: white;
+}
+
+body.light-mode .theme-menu button { color: #111; }
+
+body.light-mode .toast-message,
+body.light-mode .price,
+body.light-mode .legal-point,
+body.light-mode .footer,
+body.light-mode .footer-icons span {
+    background: rgba(0,0,0,0.04);
+    border-color: rgba(0,0,0,0.08);
+}
+
+body.light-mode .controls button {
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #111111;
+    box-shadow:
+        0 0 0 3px rgba(255,255,255,0.9),
+        0 8px 18px rgba(0,0,0,0.16);
+}
+
+body.light-mode .controls button:hover {
+    background: #f4f4f4;
+    border-color: #000000;
+}
+
+body.light-mode .menu-section summary {
+    background:
+        linear-gradient(135deg, rgba(217,179,108,0.16), rgba(145,184,232,0.10)),
+        rgba(255,255,255,0.92);
+    border-color: rgba(0,0,0,0.08);
+}
+
+body.light-mode .section-chevron {
+    background: #ffffff;
+    border-color: #111111;
+    color: #111111;
+}
+
+@media (max-width: 900px) {
+    body { padding: 32px 16px 140px; }
+
+    #carrito {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin-bottom: 20px;
+    }
+
+    #carrito.collapsed { width: 100%; }
+    .cart-body { max-height: none; }
+
+    #cookie {
+        flex-direction: column;
+        align-items: stretch;
+        padding-bottom: 76px;
+    }
+
+    #cookie p { max-width: 100%; }
+
+    .cookie-buttons {
+        justify-content: stretch;
+    }
+
+    .cookie-buttons button {
+        flex: 1;
+    }
+
+    .menu-card li {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        width: 100%;
+        grid-template-columns: 38px 1fr 38px;
+    }
+
+    .legal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+#cookieBlocker {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+
+    z-index: 999998; /* 🔥 tiene que estar por encima de TODO */
+    display: none;
+}
+
+body.cookie-pending .theme-switcher {
+    filter: blur(1px);
+    opacity: 0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="theme-switcher" id="themeSwitcher">
+    <button class="theme-toggle" id="themeButton" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleThemeMenu()">
+        &#9728; Tema
+    </button>
+    <div class="theme-menu" id="themeMenu">
+        <button type="button" onclick="setTheme('dark')">&#9790; Modo oscuro</button>
+        <button type="button" onclick="setTheme('light')">&#9728; Modo claro</button>
+    </div>
+</div>
+
+<div id="cookieBlocker"></div>
+
+<div id="carrito">
+    <div class="cart-head">
+        <div class="cart-title">
+            <span class="cart-icon">&#128722;</span>
+            <span>Carrito</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <button class="square-btn" type="button" onclick="toggleCart()" id="cartToggle" title="Desplegar carrito">&#8722;</button>
+    </div>
+    <div class="cart-body">
+        <div id="lista"></div>
+        <div class="toast-container" id="toastContainer"></div>
+        <div id="total" class="carrito-total">Total: 0 EUR</div>
+        <div class="carrito-actions">
+            <button class="clear-btn" onclick="vaciarCarrito()">&#128465; Vaciar</button>
+            <button class="checkout-btn" onclick="finalizarPedido()">&#128196; Pedir PDF</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <h1>Restaurante Rincón Tecnológico</h1>
+        <h2>GASTROBAR ESPANOL MODERNO - COCINA TRADICIONAL - EXPERIENCIA PREMIUM</h2>
+        <p>
+            Un gastrobar contemporaneo inspirado en la cocina espanola tradicional, con estetica oscura minimalista,
+            alergenos visuales por plato y un sistema interactivo de pedidos pensado como demostracion educativa.
+        </p>
+        <div class="hero-badges">
+            <span>&#128722; Carrito interactivo</span>
+            <span>&#9888; Alergenos visibles</span>
+            <span>&#8364; Precios en EUR</span>
+            <span>&#128196; Legal y cookies</span>
+        </div>
+    </div>
+
+    <div class="legend" aria-label="Leyenda de alergenos">
+        <span class="allergen gluten" title="Gluten">&#127838; Gluten</span>
+        <span class="allergen lacteos" title="Lacteos">&#129472; Lacteos</span>
+        <span class="allergen huevo" title="Huevo">&#129370; Huevo</span>
+        <span class="allergen pescado" title="Pescado">&#128031; Pescado</span>
+        <span class="allergen marisco" title="Marisco">&#129424; Marisco</span>
+        <span class="allergen frutos" title="Frutos secos">&#129372; Frutos</span>
+        <span class="allergen sesamo" title="Sesamo">&#9898; Sesamo</span>
+        <span class="allergen vegetal" title="Opcion vegetal">&#127793; Vegetal</span>
+    </div>
+
+    <details class="menu-section" open>
+        <summary>
+            <span class="section-title">Tapas de barra digital</span>
+            <span class="section-meta">5 platos <span class="section-chevron">&#9662;</span></span>
+        </summary>
+        <ul class="menu-card">
+            <li data-price="5.90">
+                <div class="dish-area">
+                    <div class="dish-title">Patatas bravas</div>
+                    <div class="dish-desc">Patata crujiente, salsa brava suave y alioli ligero.</div>
+                    <div class="allergens"><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Patatas bravas')">-</button><span class="price">&#8364; 5.90</span><button onclick="sumar('Patatas bravas', 5.90)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Croquetas de jamon</div>
+                    <div class="dish-desc">Bechamel cremosa, jamon curado y rebozado dorado.</div>
+                    <div class="allergens"><span class="allergen gluten" title="Gluten">&#127838;</span><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Croquetas de jamon')">-</button><span class="price">&#8364; 6.50</span><button onclick="sumar('Croquetas de jamon', 6.50)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Calamares a la andaluza</div>
+                    <div class="dish-desc">Calamar tierno, fritura fina y limon fresco.</div>
+                    <div class="allergens"><span class="allergen gluten" title="Gluten">&#127838;</span><span class="allergen marisco" title="Marisco">&#129424;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Calamares a la andaluza')">-</button><span class="price">&#8364; 8.20</span><button onclick="sumar('Calamares a la andaluza', 8.20)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Tortilla espanola</div>
+                    <div class="dish-desc">Tortilla jugosa de patata y cebolla confitada.</div>
+                    <div class="allergens"><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Tortilla espanola')">-</button><span class="price">&#8364; 4.90</span><button onclick="sumar('Tortilla espanola', 4.90)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Gambas al ajillo</div>
+                    <div class="dish-desc">Gambas salteadas con ajo, guindilla y aceite de oliva.</div>
+                    <div class="allergens"><span class="allergen marisco" title="Marisco">&#129424;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Gambas al ajillo')">-</button><span class="price">&#8364; 9.80</span><button onclick="sumar('Gambas al ajillo', 9.80)">+</button></div>
+            </li>
+        </ul>
+    </details>
+
+    <details class="menu-section" open>
+        <summary>
+            <span class="section-title">Entrantes frescos</span>
+            <span class="section-meta">5 platos <span class="section-chevron">&#9662;</span></span>
+        </summary>
+        <ul class="menu-card">
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Ensalada mediterranea</div>
+                    <div class="dish-desc">Hojas frescas, tomate, aceituna, queso y vinagreta de hierbas.</div>
+                    <div class="allergens"><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen vegetal" title="Vegetal">&#127793;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Ensalada mediterranea')">-</button><span class="price">&#8364; 7.50</span><button onclick="sumar('Ensalada mediterranea', 7.50)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Gazpacho andaluz</div>
+                    <div class="dish-desc">Crema fria de tomate, pepino, pimiento y aceite de oliva.</div>
+                    <div class="allergens"><span class="allergen vegetal" title="Vegetal">&#127793;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Gazpacho andaluz')">-</button><span class="price">&#8364; 5.50</span><button onclick="sumar('Gazpacho andaluz', 5.50)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Tabla de quesos</div>
+                    <div class="dish-desc">Seleccion de quesos curados, frutos secos y acompanamiento dulce.</div>
+                    <div class="allergens"><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen frutos" title="Frutos secos">&#129372;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Tabla de quesos')">-</button><span class="price">&#8364; 10.90</span><button onclick="sumar('Tabla de quesos', 10.90)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Hummus con picos</div>
+                    <div class="dish-desc">Hummus cremoso de garbanzo, sesamo y picos crujientes.</div>
+                    <div class="allergens"><span class="allergen gluten" title="Gluten">&#127838;</span><span class="allergen sesamo" title="Sesamo">&#9898;</span><span class="allergen vegetal" title="Vegetal">&#127793;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Hummus con picos')">-</button><span class="price">&#8364; 6.40</span><button onclick="sumar('Hummus con picos', 6.40)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Salmorejo cordobes</div>
+                    <div class="dish-desc">Tomate emulsionado con pan, huevo rallado y virutas de jamon.</div>
+                    <div class="allergens"><span class="allergen gluten" title="Gluten">&#127838;</span><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Salmorejo cordobes')">-</button><span class="price">&#8364; 5.80</span><button onclick="sumar('Salmorejo cordobes', 5.80)">+</button></div>
+            </li>
+        </ul>
+    </details>
+
+    <details class="menu-section" open>
+        <summary>
+            <span class="section-title">Principales gastro-tech</span>
+            <span class="section-meta">5 platos <span class="section-chevron">&#9662;</span></span>
+        </summary>
+        <ul class="menu-card">
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Paella de marisco</div>
+                    <div class="dish-desc">Arroz meloso con fumet, mejillon, gamba y calamar.</div>
+                    <div class="allergens"><span class="allergen marisco" title="Marisco">&#129424;</span><span class="allergen pescado" title="Pescado">&#128031;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Paella de marisco')">-</button><span class="price">&#8364; 16.90</span><button onclick="sumar('Paella de marisco', 16.90)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Hamburguesa gourmet</div>
+                    <div class="dish-desc">Pan brioche, carne seleccionada, queso, salsa especial y patatas.</div>
+                    <div class="allergens"><span class="allergen gluten" title="Gluten">&#127838;</span><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Hamburguesa gourmet')">-</button><span class="price">&#8364; 13.90</span><button onclick="sumar('Hamburguesa gourmet', 13.90)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Solomillo al whisky</div>
+                    <div class="dish-desc">Solomillo tierno con salsa reducida al whisky y patata panadera.</div>
+                    <div class="allergens"><span class="allergen gluten" title="Gluten">&#127838;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Solomillo al whisky')">-</button><span class="price">&#8364; 18.50</span><button onclick="sumar('Solomillo al whisky', 18.50)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Lubina a la plancha</div>
+                    <div class="dish-desc">Lubina marcada al punto con verduras y aceite de perejil.</div>
+                    <div class="allergens"><span class="allergen pescado" title="Pescado">&#128031;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Lubina a la plancha')">-</button><span class="price">&#8364; 17.30</span><button onclick="sumar('Lubina a la plancha', 17.30)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Arroz negro</div>
+                    <div class="dish-desc">Arroz con tinta, calamar, alioli suave y fondo marinero.</div>
+                    <div class="allergens"><span class="allergen marisco" title="Marisco">&#129424;</span><span class="allergen pescado" title="Pescado">&#128031;</span><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Arroz negro')">-</button><span class="price">&#8364; 15.80</span><button onclick="sumar('Arroz negro', 15.80)">+</button></div>
+            </li>
+        </ul>
+    </details>
+
+    <details class="menu-section">
+        <summary>
+            <span class="section-title">Postres de sobremesa</span>
+            <span class="section-meta">5 platos <span class="section-chevron">&#9662;</span></span>
+        </summary>
+        <ul class="menu-card">
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Tarta de queso</div>
+                    <div class="dish-desc">Queso cremoso, base crujiente y punto tostado.</div>
+                    <div class="allergens"><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen gluten" title="Gluten">&#127838;</span><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Tarta de queso')">-</button><span class="price">&#8364; 5.90</span><button onclick="sumar('Tarta de queso', 5.90)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Brownie de chocolate</div>
+                    <div class="dish-desc">Chocolate intenso, nuez y textura humeda.</div>
+                    <div class="allergens"><span class="allergen gluten" title="Gluten">&#127838;</span><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen huevo" title="Huevo">&#129370;</span><span class="allergen frutos" title="Frutos secos">&#129372;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Brownie de chocolate')">-</button><span class="price">&#8364; 5.70</span><button onclick="sumar('Brownie de chocolate', 5.70)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Crema catalana</div>
+                    <div class="dish-desc">Crema suave con azucar caramelizado y aroma citrico.</div>
+                    <div class="allergens"><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Crema catalana')">-</button><span class="price">&#8364; 5.40</span><button onclick="sumar('Crema catalana', 5.40)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Flan casero</div>
+                    <div class="dish-desc">Flan tradicional con caramelo y textura sedosa.</div>
+                    <div class="allergens"><span class="allergen lacteos" title="Lacteos">&#129472;</span><span class="allergen huevo" title="Huevo">&#129370;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Flan casero')">-</button><span class="price">&#8364; 4.80</span><button onclick="sumar('Flan casero', 4.80)">+</button></div>
+            </li>
+            <li>
+                <div class="dish-area">
+                    <div class="dish-title">Helado artesanal</div>
+                    <div class="dish-desc">Helado cremoso de temporada con acabado ligero.</div>
+                    <div class="allergens"><span class="allergen lacteos" title="Lacteos">&#129472;</span></div>
+                </div>
+                <div class="controls"><button onclick="restar('Helado artesanal')">-</button><span class="price">&#8364; 4.50</span><button onclick="sumar('Helado artesanal', 4.50)">+</button></div>
+            </li>
+        </ul>
+    </details>
+
+    <div class="footer">
+        <div class="footer-icons">
+            <span>&#128722; Pedido simulado</span>
+            <span>&#8364; Precios en EUR</span>
+            <span>&#9888; Alergenos orientativos</span>
+            <span>&#128196; Uso educativo</span>
+        </div>
+        2026 RESTAURANTE RINCON TECNOLOGICO - PROYECTO EDUCATIVO DE DIGITALIZACION<br>
+        TODOS LOS DERECHOS RESERVADOS<br>
+        POLITICA DE PRIVACIDAD - POLITICA DE COOKIES - TERMINOS Y CONDICIONES<br>
+        PROYECTO DESARROLLADO PARA DIGITALIZACION, DISENO Y DESARROLLO WEB
+    </div>
+</div>
+
+<button class="legal-fab" onclick="abrirLegal()">
+    <span class="legal-symbol">&#127850;</span>
+    <span>Cookies - Terminos</span>
+</button>
+
+<div id="legal-panel">
+    <h3 class="legal-title">Terminos y condiciones</h3>
+
+    <p>
+        Este entorno digital ha sido desarrollado con fines educativos y demostrativos.
+        Todos los productos, precios, alergenos y funcionalidades forman parte de una simulacion visual interactiva.
+    </p>
+
+    <div class="legal-grid">
+        <div class="legal-point"><strong>&#128722; Compra simulada</strong>No se realiza ningun pedido real ni se procesa pago.</div>
+        <div class="legal-point"><strong>&#128179; Sin datos bancarios</strong>El proyecto no solicita informacion financiera.</div>
+        <div class="legal-point"><strong>&#9888; Alergenos orientativos</strong>Los iconos ayudan a identificar alergenos, pero no sustituyen una ficha oficial.</div>
+        <div class="legal-point"><strong>&#127869; Carrito editable</strong>El usuario puede modificar o vaciar el carrito cuando lo necesite.</div>
+    </div>
+
+    <p>
+        Si se rechazan las cookies, el sistema de compra permanecera deshabilitado.
+        El modo claro u oscuro y el carrito se guardan localmente en el navegador para mejorar la experiencia.
+    </p>
+
+    <div class="legal-dropdown">
+        <button onclick="toggleCookiesInfo()">&#9662; Mostrar politica de cookies</button>
+
+        <div class="legal-dropdown-content" id="cookiesInfo">
+            Las cookies y datos locales utilizados en este proyecto son tecnicos y funcionales.
+            Se emplean para recordar la preferencia visual, mantener el carrito interactivo y conservar la aceptacion o rechazo del aviso.
+            En caso de rechazo, el carrito queda bloqueado y no se permite finalizar pedidos simulados.
+        </div>
+    </div>
+
+    <button class="legal-close" onclick="cerrarLegal()">Cerrar</button>
+</div>
+
+<div id="cookie">
+    <p>
+        Este sitio web utiliza cookies tecnicas y funcionales necesarias para garantizar el funcionamiento del menu digital interactivo,
+        el carrito de pedidos, los alergenos visuales y la experiencia de tema claro u oscuro.
+        Puede consultar nuestros
+        <span class="cookie-link" onclick="abrirLegal()">terminos y condiciones y politica de cookies</span>.
+    </p>
+
+    <div class="cookie-buttons">
+        <button class="reject-btn" onclick="rechazar()">Rechazar</button>
+        <button class="accept-btn" onclick="aceptar()">Aceptar</button>
+    </div>
+</div>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem("carrito")) || {};
+let cookiesAceptadas = false;
+
+function save(){
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+}
+
+function toast(msg){
+    const container = document.getElementById("toastContainer");
+    if(!container) return;
+
+    const t = document.createElement("div");
+    t.className = "toast-message";
+    t.innerText = msg;
+
+    container.prepend(t);
+
+    setTimeout(() => {
+        t.remove();
+    }, 2400);
+}
+
+function totalItems(){
+    return Object.values(carrito).reduce((sum, item) => sum + item.cantidad, 0);
+}
+
+function cerrarTodo(){
+    document.querySelectorAll("details").forEach(d => d.open = false);
+
+    const cart = document.getElementById("carrito");
+    if(cart){
+        cart.classList.add("collapsed");
+    }
+
+    const btn = document.getElementById("cartToggle");
+    if(btn) btn.innerHTML = "&#43;";
+
+    const legalPanel = document.getElementById("legal-panel");
+    if(legalPanel){
+        legalPanel.style.display = "none";
+    }
+}
+
+function sumar(nombre, precio){
+    if(!cookiesAceptadas){
+        abrirLegal();
+        toast("Debes aceptar cookies");
+        return;
+    }
+
+    if(!carrito[nombre]){
+        carrito[nombre] = { cantidad: 1, precio: precio };
+    } else {
+        carrito[nombre].cantidad++;
+    }
+
+    toast("Anadido al carrito: " + nombre);
+    update();
+}
+
+function restar(nombre){
+    if(!cookiesAceptadas){
+        abrirLegal();
+        toast("Debes aceptar cookies");
+        return;
+    }
+
+    if(!carrito[nombre]) return;
+
+    carrito[nombre].cantidad--;
+
+    if(carrito[nombre].cantidad <= 0){
+        delete carrito[nombre];
+    }
+
+    toast("Eliminado del carrito: " + nombre);
+    update();
+}
+
+function update(){
+    const lista = document.getElementById("lista");
+    let total = 0;
+
+    lista.innerHTML = "";
+    document.getElementById("cartCount").innerText = totalItems();
+
+    const productos = Object.keys(carrito);
+
+    if(productos.length === 0){
+        lista.innerHTML = '<p class="item-empty">Carrito vacio</p>';
+        document.getElementById("total").innerText = "Total: 0 EUR";
+        save();
+        return;
+    }
+
+    productos.forEach(nombre => {
+        const item = carrito[nombre];
+        const subtotal = item.cantidad * item.precio;
+        total += subtotal;
+
+        lista.innerHTML += `
+            <div class="item-carrito">
+                <span>${nombre} x${item.cantidad}</span>
+                <span>${subtotal.toFixed(2)} EUR</span>
+            </div>
+        `;
+    });
+
+    const iva = total * 0.10;
+    const final = total + iva;
+
+    document.getElementById("total").innerHTML = `
+        Subtotal: ${total.toFixed(2)} EUR<br>
+        IVA (10%): ${iva.toFixed(2)} EUR<br>
+        <b>Total: ${final.toFixed(2)} EUR</b>
+    `;
+
+    save();
+}
+
+function vaciarCarrito(){
+    if(!cookiesAceptadas){
+        abrirLegal();
+        toast("Debes aceptar cookies");
+        return;
+    }
+
+    carrito = {};
+    update();
+    toast("Carrito vaciado correctamente");
+}
+
+function obtenerDatosFactura(){
+    const items = Object.keys(carrito).map(nombre => {
+        const item = carrito[nombre];
+        return {
+            nombre: nombre,
+            cantidad: item.cantidad,
+            precio: item.precio,
+            subtotal: item.cantidad * item.precio
+        };
+    });
+
+    const subtotal = items.reduce((sum, item) => sum + item.subtotal, 0);
+    const iva = subtotal * 0.10;
+    const total = subtotal + iva;
+
+    return {
+        items: items,
+        subtotal: subtotal,
+        iva: iva,
+        total: total
+    };
+}
+
+function limpiarPdfTexto(texto){
+    return String(texto)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/º/g, "o")
+        .replace(/€/g, "EUR")
+        .replace(/[^\x20-\x7E]/g, "");
+}
+
+function escaparPdfTexto(texto){
+    return limpiarPdfTexto(texto).replace(/[\\()]/g, "\\$&");
+}
+
+function crearTextoPdf(texto, x, y, size, font){
+    return `BT /${font || "F1"} ${size || 10} Tf 1 0 0 1 ${x} ${y} Tm (${escaparPdfTexto(texto)}) Tj ET`;
+}
+
+function generarFacturaPdf(datos){
+    const fecha = new Date();
+    const facturaId = "RRT-" +
+        fecha.getFullYear() +
+        String(fecha.getMonth() + 1).padStart(2, "0") +
+        String(fecha.getDate()).padStart(2, "0") + "-" +
+        String(fecha.getHours()).padStart(2, "0") +
+        String(fecha.getMinutes()).padStart(2, "0") +
+        String(fecha.getSeconds()).padStart(2, "0");
+
+    const fechaTexto = fecha.toLocaleString("es-ES");
+    const ops = [];
+
+    ops.push("q 0.09 0.09 0.09 rg 0 760 595 82 re f Q");
+    ops.push("q 0.85 0.70 0.42 rg 50 748 495 2 re f Q");
+    ops.push(crearTextoPdf("Restaurante Rincon Tecnologico", 50, 802, 20, "F2"));
+    ops.push(crearTextoPdf("Factura PDF generada automaticamente", 50, 780, 11, "F1"));
+    ops.push(crearTextoPdf("Factura: " + facturaId, 50, 724, 11, "F2"));
+    ops.push(crearTextoPdf("Fecha: " + fechaTexto, 50, 706, 10, "F1"));
+    ops.push(crearTextoPdf("Proyecto academico: menu digital educativo", 50, 688, 10, "F1"));
+    ops.push(crearTextoPdf("Categoria: bar espanol tecnologico", 50, 670, 10, "F1"));
+    ops.push("q 0.92 0.92 0.92 rg 50 638 495 1 re f Q");
+    ops.push(crearTextoPdf("Concepto", 50, 620, 10, "F2"));
+    ops.push(crearTextoPdf("Precio", 350, 620, 10, "F2"));
+    ops.push(crearTextoPdf("Importe", 455, 620, 10, "F2"));
+
+    let y = 598;
+
+    datos.items.forEach(item => {
+        const nombre = `${item.cantidad} x ${item.nombre}`.slice(0, 42);
+        ops.push(crearTextoPdf(nombre, 50, y, 10, "F1"));
+        ops.push(crearTextoPdf(item.precio.toFixed(2) + " EUR", 350, y, 10, "F1"));
+        ops.push(crearTextoPdf(item.subtotal.toFixed(2) + " EUR", 455, y, 10, "F1"));
+        y -= 18;
+    });
+
+    y -= 12;
+    ops.push("q 0.92 0.92 0.92 rg 50 " + (y + 8) + " 495 1 re f Q");
+    ops.push(crearTextoPdf("Subtotal", 350, y - 12, 11, "F2"));
+    ops.push(crearTextoPdf(datos.subtotal.toFixed(2) + " EUR", 455, y - 12, 11, "F1"));
+    ops.push(crearTextoPdf("IVA 10%", 350, y - 32, 11, "F2"));
+    ops.push(crearTextoPdf(datos.iva.toFixed(2) + " EUR", 455, y - 32, 11, "F1"));
+    ops.push(crearTextoPdf("TOTAL", 350, y - 58, 14, "F2"));
+    ops.push(crearTextoPdf(datos.total.toFixed(2) + " EUR", 455, y - 58, 14, "F2"));
+    ops.push(crearTextoPdf("Documento educativo y demostrativo. No representa una compra real.", 50, 80, 9, "F1"));
+    ops.push(crearTextoPdf("Restaurante Rincon Tecnologico - Digitalizacion - 2026", 50, 62, 9, "F1"));
+
+    const stream = ops.join("\n");
+    const objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+        `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
+    ];
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+
+    objects.forEach((object, index) => {
+        offsets.push(pdf.length);
+        pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+    });
+
+    const xref = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n`;
+    pdf += "0000000000 65535 f \n";
+
+    offsets.slice(1).forEach(offset => {
+        pdf += String(offset).padStart(10, "0") + " 00000 n \n";
+    });
+
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+
+    const blob = new Blob([pdf], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement("a");
+
+    enlace.href = url;
+    enlace.download = "factura-restaurante-rincon-tecnologico-" + facturaId + ".pdf";
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function finalizarPedido(){
+    if(!cookiesAceptadas){
+        abrirLegal();
+        toast("Debes aceptar cookies");
+        return;
+    }
+
+    const datos = obtenerDatosFactura();
+
+    if(datos.items.length === 0){
+        toast("Anade algun plato antes de generar la factura");
+        return;
+    }
+
+    generarFacturaPdf(datos);
+    toast("Factura PDF generada correctamente");
+}
+
+function aceptar(){
+    cookiesAceptadas = true;
+
+    document.getElementById("cookie").style.display = "none";
+    document.body.classList.remove("cookie-blocked");
+    document.body.classList.remove("cookie-pending");
+
+    const cart = document.getElementById("carrito");
+    if(cart) cart.classList.remove("collapsed");
+
+    const btn = document.getElementById("cartToggle");
+    if(btn) btn.innerHTML = "&#8722;";
+
+    toast("Cookies aceptadas");
+}
+
+function rechazar(){
+    cookiesAceptadas = false;
+
+    document.getElementById("cookie").style.display = "none";
+    document.body.classList.add("cookie-blocked");
+    document.body.classList.remove("cookie-pending");
+
+    toast("Acceso denegado");
+
+    setTimeout(() => {
+        try { window.close(); } catch(e) {}
+        setTimeout(() => {
+            document.body.innerHTML = `
+                <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-family:Inter,sans-serif;text-align:center;padding:40px;">
+                    <div>
+                        <h1 style="margin:0 0 16px;font-family:'Playfair Display',serif;letter-spacing:4px;">Acceso bloqueado</h1>
+                        <p style="margin:0;opacity:0.85;">Has rechazado las cookies y el acceso ha quedado deshabilitado.</p>
+                    </div>
+                </div>
+            `;
+        }, 250);
+    }, 150);
+}
+
+function abrirLegal(){
+    document.getElementById("legal-panel").style.display = "block";
+}
+
+function cerrarLegal(){
+    document.getElementById("legal-panel").style.display = "none";
+}
+
+function toggleCookiesInfo(){
+    const box = document.getElementById("cookiesInfo");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function toggleThemeMenu(){
+    const switcher = document.getElementById("themeSwitcher");
+    const button = document.getElementById("themeButton");
+
+    switcher.classList.toggle("open");
+    button.setAttribute("aria-expanded", switcher.classList.contains("open"));
+}
+
+function setTheme(mode){
+    if(mode === "light"){
+        document.body.classList.add("light-mode");
+        document.getElementById("themeButton").innerHTML = "&#9728; Modo claro";
+        localStorage.setItem("theme", "light");
+    } else {
+        document.body.classList.remove("light-mode");
+        document.getElementById("themeButton").innerHTML = "&#9790; Modo oscuro";
+        localStorage.setItem("theme", "dark");
+    }
+
+    document.getElementById("themeSwitcher").classList.remove("open");
+    document.getElementById("themeButton").setAttribute("aria-expanded", "false");
+}
+
+function toggleCart(){
+    const cart = document.getElementById("carrito");
+    const btn = document.getElementById("cartToggle");
+
+    cart.classList.toggle("collapsed");
+    btn.innerHTML = cart.classList.contains("collapsed") ? "&#43;" : "&#8722;";
+}
+
+document.addEventListener("click", function(event){
+    const switcher = document.getElementById("themeSwitcher");
+
+    if(!switcher.contains(event.target)){
+        switcher.classList.remove("open");
+        document.getElementById("themeButton").setAttribute("aria-expanded", "false");
+    }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+    update();
+
+    cerrarTodo();
+
+    document.body.classList.add("cookie-blocked");
+    document.body.classList.add("cookie-pending");
+
+    const cart = document.getElementById("carrito");
+    const btn = document.getElementById("cartToggle");
+    if(cart) cart.classList.add("collapsed");
+    if(btn) btn.innerHTML = "&#43;";
+
+    const cookieBanner = document.getElementById("cookie");
+    if(cookieBanner) cookieBanner.style.display = "flex";
+
+    const savedTheme = localStorage.getItem("theme");
+
+    if(savedTheme === "light"){
+        document.body.classList.add("light-mode");
+        document.getElementById("themeButton").innerHTML = "&#9728; Modo claro";
+    } else {
+        document.getElementById("themeButton").innerHTML = "&#9790; Modo oscuro";
+    }
+});
+</script>
+
+</body>
+</html>
